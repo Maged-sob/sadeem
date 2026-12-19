@@ -1,0 +1,3 @@
+# Backup mirror only. The API (reports/feedback) lives on the Cloudflare Worker.
+[build]
+  publish = "public"
