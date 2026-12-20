@@ -90,9 +90,15 @@ body{padding-bottom:78px}
 .pl-badge-arrow{color:var(--ac);font-weight:700}
 @media(max-width:540px){.pl-card{padding:15px}.pl-actions{grid-template-columns:1fr;gap:9px}.pl-helper{min-height:0}.pl-action-col{margin-bottom:3px}.pl-promo{align-items:flex-start;gap:12px}.pl-phone{width:54px;height:96px}.pl-phone img{width:36px;height:36px}.pl-badges{gap:5px}.pl-badge{font-size:11px;padding:5px 7px}}
 @media(prefers-reduced-motion:reduce){.pl-phone{animation:none}}
+#link-notice{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;padding:9px 16px;border-bottom:1px solid var(--ln);background:var(--cd);color:var(--tx);font-size:14px;text-align:center}
+#link-notice[hidden]{display:none}
+#link-notice p{margin:0}
+#link-notice a{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--ac);color:var(--on);font-weight:700;text-decoration:none}
+#link-notice button{width:30px;height:30px;border:1px solid var(--ln);border-radius:50%;background:none;color:var(--sb);font-size:17px;line-height:1}
 #app-update{position:fixed;inset-inline-end:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:8;border:1px solid var(--ln);border-radius:999px;background:var(--ac);color:var(--on);padding:9px 16px;font:inherit;font-size:14px;font-weight:700;box-shadow:0 3px 14px var(--ln)}
 #app-update[hidden]{display:none}
 </style></head><body>
+<aside id="link-notice" hidden></aside>
 <div class="wrap">
 <header><div style="display:flex;align-items:center;gap:8px"><button id="mb" aria-label="Menu">☰</button><svg viewBox="0 0 150 44" width="140" height="42" role="img" aria-label="Sadeem سَديم"><defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs><g filter="url(#bl)"><circle cx="45" cy="22" r="14" fill="#46BDAD" opacity=".6"/><circle cx="76" cy="18" r="15" fill="#8FA8F2" opacity=".55"/><circle cx="104" cy="26" r="12" fill="#C9B6F2" opacity=".55"/></g><text x="75" y="24" text-anchor="middle" font-size="20" font-weight="700" fill="var(--tx)" font-family="Nunito,sans-serif">Sadeem</text><text x="75" y="40" text-anchor="middle" font-size="12" fill="var(--tx)" font-family="Cairo,sans-serif">سَديم</text></svg></div>
 <div class="ctl"><button class="pl" id="lb"></button><button class="pl" id="tb" aria-label="Theme"></button><button class="pl" id="sd"></button><button class="ob" id="ob" aria-label="Streak"></button></div></header>
@@ -102,6 +108,14 @@ body{padding-bottom:78px}
 <script src="js/part2.js"></script>
 <script src="js/part3.js"></script>
 <script src="js/part4.js"></script><script>
+function initLinkNotice(hostname){
+var host=String(hostname||"").toLowerCase(),notice=document.getElementById("link-notice"),key="sadeem_link_notice_dismissed";
+if(!notice||(host!=="sadeem.me"&&host!=="www.sadeem.me")||host==="sadeemar.pages.dev")return;
+try{if(localStorage.getItem(key)==="1")return}catch(e){}
+function render(){var ar=document.documentElement.lang==="ar";notice.dir=ar?"rtl":"ltr";notice.setAttribute("aria-label",ar?"تنبيه رابط الموقع":"Website link notice");notice.innerHTML='<p>'+(ar?"موقع sadeem.me مؤقت وسيتوقف في ديسمبر 2027.":"sadeem.me is temporary and ends in December 2027.")+'</p><a href="https://sadeemar.pages.dev/" target="_blank" rel="noopener">'+(ar?"افتح سَديم":"Open Sadeem")+'</a><button type="button" aria-label="'+(ar?"إغلاق التنبيه":"Dismiss notice")+'">×</button>';notice.querySelector("button").addEventListener("click",function(){notice.hidden=true;try{localStorage.setItem(key,"1")}catch(e){}})}
+notice.hidden=false;render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})
+}
+initLinkNotice(location.hostname);
 function initPwaUpdate(registration){
 var updateButton=null,requested=false,observedWorker=null,standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 function waitingWorker(){return registration.waiting||(registration.installing&&registration.installing.state==="installed"?registration.installing:null)}

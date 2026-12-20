@@ -1,4 +1,4 @@
-var V="sadeem-v19",SHELL=["./","./index.html","./js/part1.js","./js/part2.js","./js/part3.js","./js/part4.js","./manifest.webmanifest","./icon.svg"];
+var V="sadeem-v20",SHELL=["./","./index.html","./js/part1.js","./js/part2.js","./js/part3.js","./js/part4.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL)}))});
 self.addEventListener("message",function(e){if(e.data==="SKIP_WAITING")self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf("sadeem-")===0&&x!==V}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
