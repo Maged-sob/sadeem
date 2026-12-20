@@ -62,6 +62,11 @@ body{padding-bottom:78px}
 .pl-heading svg{flex:none;color:var(--ac)}
 .pl-copy{margin:0;color:var(--sb)}
 .pl-url{color:var(--ac);font-weight:700;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.pl-collapsed{text-align:center;margin-top:12px}
+.pl-collapsed p{margin:0;color:var(--tx)}
+.pl-dots{display:block;color:var(--ac);font-size:13px;line-height:.75;margin:4px 0}
+.pl-more{background:none;border:0;color:var(--ac);font:inherit;font-weight:700;padding:4px 12px}
+#pl-details[hidden],.pl-badges[hidden]{display:none!important}
 .pl-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
 .pl-action-col{min-width:0;text-align:center}
 .pl-helper{min-height:3.3em;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;margin:0 0 5px;color:var(--sb);font-size:13px;line-height:1.45}
@@ -76,7 +81,9 @@ body{padding-bottom:78px}
 .pl-phone img{width:42px;height:42px;border-radius:11px;box-shadow:0 0 14px var(--ln)}
 @keyframes pl-glow{0%,100%{box-shadow:0 0 0 3px var(--ln)}50%{box-shadow:0 0 0 5px var(--ln)}}
 .pl-promo-copy{min-width:0}
-.pl-promo-copy p{margin:0 0 8px;font-weight:700;line-height:1.45}
+.pl-install{width:100%;margin:0 0 6px;line-height:1.45}
+.pl-install-active{outline:2px solid var(--ac);outline-offset:3px}
+.pl-install-status{margin:0 0 8px;color:var(--sb);font-size:12px}
 .pl-badges{display:flex;flex-wrap:wrap;gap:6px}
 .pl-badge{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:5px 9px;border:1px solid var(--ln);border-radius:999px;background:var(--bg);color:var(--sb);font-size:12px;line-height:1.4}
 .pl-badge svg{flex:none;color:var(--ac)}
