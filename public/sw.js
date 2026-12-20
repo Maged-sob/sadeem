@@ -1,4 +1,4 @@
-var V="sadeem-v17",SHELL=["./","./index.html","./js/part1.js","./js/part2.js","./js/part3.js","./js/part4.js","./manifest.webmanifest","./icon.svg"];
+var V="sadeem-v18",SHELL=["./","./index.html","./js/part1.js","./js/part2.js","./js/part3.js","./js/part4.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL)}));self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(n){var u=new URL(e.request.url);if(u.origin===location.origin||u.hostname.indexOf("fonts.g")===0){var cp=n.clone();caches.open(V).then(function(c){c.put(e.request,cp)})}return n}).catch(function(){return caches.match("./index.html")})}))});
