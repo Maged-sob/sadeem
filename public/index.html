@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Sadeem · سَديم</title>
 <meta name="claude:search" content="Sadeem is a calm bilingual English and Arabic page for quiet moments. Four soft cards open short guided steps, a gentle growing nebula tracks small daily streaks, and a nearby occasion note appears on top. Dark teal and warm sand nebula look, similar to meditation apps.">
+<link rel="canonical" href="https://sadeemar.pages.dev/"><meta property="og:url" content="https://sadeemar.pages.dev/">
 <meta name="theme-color" content="#0B1A26"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Cairo:wght@400;600&family=Amiri&display=swap">
 <style>
@@ -55,6 +56,33 @@ body{padding-bottom:78px}
 .pl.on{background:var(--ac);color:var(--on)}
 .pk{border-inline-start:3px solid var(--gd);padding:2px 12px;margin:12px 0}
 .so{display:flex;gap:10px;margin:0 0 10px}.so a,.so span{width:40px;height:40px;border:1px solid var(--ln);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--tx)}.so span{opacity:.4}
+.about-section{margin:28px 0 0}
+.pl-card{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:18px}
+.pl-heading{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:19px}
+.pl-heading svg{flex:none;color:var(--ac)}
+.pl-copy{margin:0;color:var(--sb)}
+.pl-url{color:var(--ac);font-weight:700;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.pl-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.pl-action-col{min-width:0;text-align:center}
+.pl-helper{min-height:3.3em;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;margin:0 0 5px;color:var(--sb);font-size:13px;line-height:1.45}
+.pl-helper svg{color:var(--ac);flex:none}
+.pl-action{width:100%;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pl-status{min-height:1.5em;margin:4px 0 0;color:var(--ac);font-size:13px}
+.pl-divider{border:0;border-top:1px solid var(--ln);margin:14px 0}
+.pl-promo{display:flex;align-items:center;gap:16px}
+.pl-phone{position:relative;flex:none;width:62px;height:108px;padding:20px 7px 12px;border:2px solid var(--ac);border-radius:15px;background:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--ln);animation:pl-glow 2.8s ease-in-out infinite}
+.pl-phone:before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:22px;height:5px;border-radius:999px;background:var(--ln)}
+.pl-phone:after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:22px;height:3px;border-radius:999px;background:var(--ln)}
+.pl-phone img{width:42px;height:42px;border-radius:11px;box-shadow:0 0 14px var(--ln)}
+@keyframes pl-glow{0%,100%{box-shadow:0 0 0 3px var(--ln)}50%{box-shadow:0 0 0 5px var(--ln)}}
+.pl-promo-copy{min-width:0}
+.pl-promo-copy p{margin:0 0 8px;font-weight:700;line-height:1.45}
+.pl-badges{display:flex;flex-wrap:wrap;gap:6px}
+.pl-badge{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:5px 9px;border:1px solid var(--ln);border-radius:999px;background:var(--bg);color:var(--sb);font-size:12px;line-height:1.4}
+.pl-badge svg{flex:none;color:var(--ac)}
+.pl-badge-arrow{color:var(--ac);font-weight:700}
+@media(max-width:540px){.pl-card{padding:15px}.pl-actions{grid-template-columns:1fr;gap:9px}.pl-helper{min-height:0}.pl-action-col{margin-bottom:3px}.pl-promo{align-items:flex-start;gap:12px}.pl-phone{width:54px;height:96px}.pl-phone img{width:36px;height:36px}.pl-badges{gap:5px}.pl-badge{font-size:11px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){.pl-phone{animation:none}}
 </style></head><body>
 <div class="wrap">
 <header><div style="display:flex;align-items:center;gap:8px"><button id="mb" aria-label="Menu">☰</button><svg viewBox="0 0 150 44" width="140" height="42" role="img" aria-label="Sadeem سَديم"><defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs><g filter="url(#bl)"><circle cx="45" cy="22" r="14" fill="#46BDAD" opacity=".6"/><circle cx="76" cy="18" r="15" fill="#8FA8F2" opacity=".55"/><circle cx="104" cy="26" r="12" fill="#C9B6F2" opacity=".55"/></g><text x="75" y="24" text-anchor="middle" font-size="20" font-weight="700" fill="var(--tx)" font-family="Nunito,sans-serif">Sadeem</text><text x="75" y="40" text-anchor="middle" font-size="12" fill="var(--tx)" font-family="Cairo,sans-serif">سَديم</text></svg></div>
