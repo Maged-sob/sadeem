@@ -57,6 +57,15 @@ export default {
         await env.DB.prepare("INSERT INTO feedback (card, result, lang, day) VALUES (?, ?, ?, ?)").bind(b.card, b.result, lang, day).run();
         return json({ ok: true });
       }
+      if (u.pathname === "/api/usage") {
+        const okKey = (v) => typeof v === "string" && /^[a-z0-9:_-]{1,24}$/i.test(v);
+        const btn = b.btn || "", sec = b.sec || "";
+        if ((!btn && !sec) || (btn && !okKey(btn)) || (sec && !okKey(sec))) return json({ ok: false }, 422);
+        const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM usage WHERE day = ?").bind(day).first();
+        if (c && c.n >= 5000) return json({ ok: false }, 429);
+        await env.DB.prepare("INSERT INTO usage (btn, sec, lang, day) VALUES (?, ?, ?, ?)").bind(btn, sec, lang, day).run();
+        return json({ ok: true });
+      }
       return json({ ok: false }, 404);
     } catch { return json({ ok: false }, 500); }
   },
