@@ -4,7 +4,7 @@
 
 ## البنية
 - `public/` الموقع: `index.html` + `js/part1..4.js` (كود الموقع مقسّم لسهولة التحديث) + PWA.
-- `src/index.js` الـWorker: يخدم الموقع + واجهة صغيرة `/api/report` و`/api/feedback`.
+- `src/index.js` الـWorker: يخدم الموقع + واجهات `/api/report` و`/api/feedback` و`/api/usage`.
 - `schema.sql` جداول قاعدة D1 `sadeem-db` (موجودة فعلًا على حساب Cloudflare).
 - `wrangler.jsonc` إعدادات النشر (قاعدة البيانات + حد المعدّل).
 - `tests/worker.test.mjs` اختبار الـWorker: `node tests/worker.test.mjs`.
@@ -13,6 +13,7 @@
 ## الخصوصية
 لا حسابات، لا كوكيز، لا تخزين لعنوان IP. الخادم يستقبل فقط ما يختار الزائر إرساله:
 بلاغ/اقتراح/رسالة (النص + اللغة + التاريخ)، ونتيجة مجهولة (أي بطاقة + هل شعر بخفّة) إن كان خيار «ساعد في تحسين سَديم» مفعّلًا.
+وعند تفعيل الخيار، يُرسل مرة يوميًا مفتاح الزر الأكثر استخدامًا ومفتاح القسم الأكثر استخدامًا فقط، دون معلومات شخصية.
 
 ## أين أجد البلاغات والاقتراحات؟ (خطوة بخطوة)
 1. ادخل لوحة Cloudflare: https://dash.cloudflare.com
@@ -39,6 +40,12 @@ SELECT id, kind, msg FROM reports WHERE day = date('now') ORDER BY id DESC;
 
 -- إحصاءات النتائج المجهولة: كم مرة شعر الزوار بخفّة لكل بطاقة
 SELECT card, result, COUNT(*) AS n FROM feedback GROUP BY card, result;
+
+-- أكثر الأقسام استخدامًا
+SELECT sec, COUNT(*) AS n FROM usage GROUP BY sec ORDER BY n DESC;
+
+-- أكثر الأزرار استخدامًا
+SELECT btn, COUNT(*) AS n FROM usage GROUP BY btn ORDER BY n DESC;
 
 -- بعد معالجة رسالة يمكنك حذفها (غيّر الرقم)
 DELETE FROM reports WHERE id = 12;
